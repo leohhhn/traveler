@@ -1,0 +1,16 @@
+{{define "content"}}
+<section class="sheet">
+  <h1>{{.Title}}</h1>
+  <p class="sub">{{.Dates}}{{if .Upcoming}} <span class="chip planned">Upcoming</span>{{end}}</p>
+  {{if .Description}}<p class="description">{{.Description}}</p>{{end}}
+  <h2>Places</h2>
+  <ol class="list">
+    {{range .Places}}<li><a href="/?ref={{.Ref}}">{{.Name}}</a> <small>{{if .IsCountry}}Country{{else}}{{.Country}}{{end}}</small></li>{{end}}
+  </ol>
+  <p class="actions">
+    <a class="button primary" href="/?trip={{.ID}}">Show on globe</a>
+    <a class="button" href="/trips/{{.ID}}/edit">Edit</a>
+    <button type="button" class="danger" id="delete-trip" data-id="{{.ID}}" data-revision="{{.Revision}}">Delete</button>
+  </p>
+</section>
+{{end}}

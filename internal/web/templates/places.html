@@ -1,0 +1,28 @@
+{{define "content"}}
+<section class="sheet">
+  <h1>Places</h1>
+  <dl class="stats">
+    <div><dt>Countries visited</dt><dd>{{.Stats.Countries}}</dd></div>
+    <div><dt>Cities visited</dt><dd>{{.Stats.Cities}}</dd></div>
+    <div><dt>Want to go</dt><dd>{{.Stats.Wishlist}}</dd></div>
+    <div><dt>Trips</dt><dd>{{.Stats.Trips}}</dd></div>
+  </dl>
+  {{if .Groups}}
+  <ul class="countries">
+    {{range .Groups}}
+    <li>
+      <h2><span class="dot {{.Class}}"></span><a href="/?ref=country:{{.Code}}">{{.Name}}</a></h2>
+      {{if .Cities}}<ul class="list">
+        {{range .Cities}}<li><span class="dot {{.Class}}"></span><a href="/?ref={{.Ref}}">{{.Name}}</a></li>{{end}}
+      </ul>{{end}}
+    </li>
+    {{end}}
+  </ul>
+  {{else}}
+  <p class="empty">Nothing here yet. Click a country on the <a href="/">globe</a>, or <a href="/trips/new">add a trip</a>.</p>
+  {{end}}
+  <h2>Backup</h2>
+  <p><a class="button" href="/api/export" download>Export as JSON</a></p>
+  <p><label>Import a backup (replaces everything) <input id="import-file" type="file" accept=".json,application/json"></label></p>
+</section>
+{{end}}

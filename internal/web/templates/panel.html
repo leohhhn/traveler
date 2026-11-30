@@ -1,0 +1,42 @@
+{{define "panel"}}
+<article data-ref="{{.Ref}}" data-country="{{.CountryCode}}" data-lat="{{.Lat}}" data-lng="{{.Lng}}" data-has-point="{{.HasPoint}}" data-kind="{{if .IsCountry}}country{{else}}city{{end}}">
+  <button type="button" class="close" aria-label="Close panel">×</button>
+  <h2>{{.Name}}</h2>
+  <p class="sub">{{if .IsCountry}}Country{{else}}City in <a href="#" data-open="country:{{.CountryCode}}">{{.Country}}</a>{{if .Custom}} · added by you{{end}}{{end}}</p>
+  <p>
+    {{if .Status.Visited}}<span class="chip visited">Visited</span>{{end}}
+    {{if .Status.Planned}}<span class="chip planned">Upcoming trip</span>{{end}}
+    {{if .Status.Wishlist}}<span class="chip wishlist">Want to go</span>{{end}}
+  </p>
+  <fieldset class="marks">
+    <label><input type="checkbox" name="visited" {{if .MarkedVisited}}checked{{end}}> Visited</label>
+    <label><input type="checkbox" name="wishlist" {{if .Wishlist}}checked{{end}}> Want to go</label>
+  </fieldset>
+  {{if and .Status.Visited (not .MarkedVisited)}}
+  <p class="note">Counts as visited because of {{if .IsCountry}}a trip or a visited city{{else}}a trip{{end}}.</p>
+  {{end}}
+  <p><a class="button" href="/trips/new?ref={{.Ref}}">New trip here</a></p>
+  {{if .Trips}}
+  <h3>Trips</h3>
+  <ul class="list">
+    {{range .Trips}}<li><a href="/trips/{{.ID}}">{{.Title}}</a> <small>{{.Dates}}{{if .Upcoming}} · upcoming{{end}}</small></li>{{end}}
+  </ul>
+  {{end}}
+  {{if .Cities}}
+  <h3>Cities</h3>
+  <ul class="list">
+    {{range .Cities}}<li><span class="dot {{.Class}}"></span><a href="#" data-open="{{.Ref}}">{{.Name}}</a></li>{{end}}
+  </ul>
+  {{end}}
+  {{if .IsCountry}}
+  <form class="add-town" hidden>
+    <h3>Add a town where you clicked</h3>
+    <p class="sub">For towns that search does not find.</p>
+    <input name="name" placeholder="Town name" maxlength="120" required aria-label="Town name">
+    <label><input type="radio" name="mark" value="visited" checked> Visited</label>
+    <label><input type="radio" name="mark" value="wishlist"> Want to go</label>
+    <button type="submit">Add town</button>
+  </form>
+  {{end}}
+</article>
+{{end}}

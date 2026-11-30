@@ -1,0 +1,23 @@
+{{define "layout"}}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.Title}} · Traveler</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/dist/styles.css">
+  <script type="module" src="/static/dist/app.js"></script>
+</head>
+<body data-page="{{.Nav}}">
+  <header>
+    <a class="brand" href="/">Traveler</a>
+    <nav>
+      <a href="/" {{if eq .Nav "globe"}}aria-current="page"{{end}}>Globe</a>
+      <a href="/places" {{if eq .Nav "places"}}aria-current="page"{{end}}>Places</a>
+      <a href="/trips" {{if eq .Nav "trips"}}aria-current="page"{{end}}>Trips</a>
+    </nav>
+  </header>
+  <main>{{template "content" .Data}}</main>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>{{end}}

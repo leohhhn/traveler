@@ -1,0 +1,11 @@
+{
+  "name": "traveler",
+  "private": true,
+  "dependencies": {
+    "maplibre-gl": "6.20.0"
+  },
+  "devDependencies": {
+    "@types/geojson": "^7946.0.16",
+    "typescript": "^7.0.2"
+  }
+}

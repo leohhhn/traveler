@@ -1,0 +1,18 @@
+{{define "content"}}
+<section class="sheet">
+  <div class="title-row"><h1>Trips</h1><a class="button primary" href="/trips/new">New trip</a></div>
+  {{if .}}
+  <ul class="cards">
+    {{range .}}
+    <li>
+      <h2><a href="/trips/{{.ID}}">{{.Title}}</a></h2>
+      <p class="sub">{{.Dates}}{{if .Upcoming}} <span class="chip planned">Upcoming</span>{{end}}</p>
+      <p>{{range $i, $p := .Places}}{{if $i}}, {{end}}{{$p.Name}}{{end}}</p>
+    </li>
+    {{end}}
+  </ul>
+  {{else}}
+  <p class="empty">No trips yet.</p>
+  {{end}}
+</section>
+{{end}}

@@ -1,0 +1,26 @@
+{{define "content"}}
+<section class="sheet">
+  <h1>{{if .ID}}Edit trip{{else}}New trip{{end}}</h1>
+  <form id="trip-form" data-id="{{.ID}}" data-revision="{{.Revision}}">
+    <label>Title <input name="title" value="{{.Title}}" maxlength="200" required></label>
+    <div class="dates">
+      <label>Start <input name="start_date" value="{{.StartDate}}" placeholder="2024-05-17" required pattern="\d{4}(-\d{2}(-\d{2})?)?"></label>
+      <label>End (optional) <input name="end_date" value="{{.EndDate}}" placeholder="2024-05-30" pattern="\d{4}(-\d{2}(-\d{2})?)?"></label>
+    </div>
+    <p class="sub">A year (2012) or a month (2012-07) is enough.</p>
+    <label>Description <textarea name="description" rows="5" maxlength="10000">{{.Description}}</textarea></label>
+    <div class="search-box">
+      <label for="trip-search">Cities and countries</label>
+      <input id="trip-search" type="search" placeholder="Search, for example Kyoto" autocomplete="off">
+      <ul class="results" hidden></ul>
+    </div>
+    <ol id="trip-places" class="list">
+      {{range .Places}}<li data-ref="{{.Ref}}"><span>{{.Name}} <small>{{if .IsCountry}}Country{{else}}{{.Country}}{{end}}</small></span><button type="button" aria-label="Remove {{.Name}}">Remove</button></li>{{end}}
+    </ol>
+    <p class="actions">
+      <button type="submit" class="primary">Save trip</button>
+      <a class="button" href="{{if .ID}}/trips/{{.ID}}{{else}}/trips{{end}}">Cancel</a>
+    </p>
+  </form>
+</section>
+{{end}}
